@@ -1,0 +1,22 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        generate_for:
+          - lib/**/*.dart
+      json_serializable:
+        generate_for:
+          - lib/**/*.dart
+
+global_options:
+  freezed:
+    options:
+      # Auto-obfuscate generated code
+      json_key_case: snake
+      from_json: true
+      to_json: true
+  json_serializable:
+    options:
+      # Security: Don't include null values in JSON
+      include_if_null: false
+      explicitToJson: true

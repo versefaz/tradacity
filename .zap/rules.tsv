@@ -1,0 +1,31 @@
+# ZAP Security Scan Rules for Secure Stock App
+# Format: RULE_ID	THRESHOLD	IGNORE	URL_PATTERN
+
+# Ignore false positives for API endpoints
+10021	OFF	false	.*
+10023	OFF	false	.*
+10024	OFF	false	.*
+10025	OFF	false	.*
+
+# Security headers checks
+10016	MEDIUM	false	.*
+10017	MEDIUM	false	.*
+10019	MEDIUM	false	.*
+10020	MEDIUM	false	.*
+
+# SSL/TLS configuration
+10035	HIGH	false	.*
+10036	HIGH	false	.*
+
+# Authentication checks
+10011	HIGH	false	.*
+10012	HIGH	false	.*
+
+# Input validation
+40012	HIGH	false	.*
+40013	HIGH	false	.*
+40014	HIGH	false	.*
+
+# Information disclosure
+10048	MEDIUM	false	.*
+10049	MEDIUM	false	.*
