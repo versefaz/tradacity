@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'core/env.dart';
 import 'core/logger.dart';
+import 'core/firebase_service.dart';
 
 /// Bootstrap the application with error isolation and secure environment loading
 Future<void> bootstrap({
@@ -43,6 +44,9 @@ Future<void> bootstrap({
     
     // Initialize secure logger
     SecureLogger.initialize();
+    
+    // Initialize Firebase services
+    await FirebaseService.initialize();
     
     developer.log(
       'Bootstrap completed successfully',

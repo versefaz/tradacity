@@ -1,0 +1,31 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Users can only upload/access their own profile images
+    match /users/{userId}/profile/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Users can only upload/access their own documents
+    match /users/{userId}/documents/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Market data images - read-only for authenticated users
+    match /market_data/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only server can upload market data
+    }
+    
+    // App assets - public read access
+    match /app_assets/{allPaths=**} {
+      allow read: if true;
+      allow write: if false; // Only admin can upload app assets
+    }
+    
+    // Security: Deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

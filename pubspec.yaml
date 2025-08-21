@@ -19,6 +19,30 @@ dependencies:
   crypto: ^3.0.3
   freezed_annotation: ^2.4.1
   json_annotation: ^4.8.1
+  
+  # Firebase dependencies
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.15.3
+  firebase_analytics: ^10.7.4
+  firebase_crashlytics: ^3.4.8
+  firebase_messaging: ^14.7.10
+  cloud_firestore: ^4.13.6
+  firebase_performance: ^0.9.3+8
+  firebase_remote_config: ^4.3.8
+  firebase_dynamic_links: ^5.4.8
+  firebase_app_check: ^0.2.1+8
+  
+  # Google Sign-In
+  google_sign_in: ^6.1.6
+  
+  # Additional dependencies for enhanced features
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  fl_chart: ^0.65.0
+  web_socket_channel: ^2.4.0
+  connectivity_plus: ^5.0.2
+  device_info_plus: ^9.1.1
+  package_info_plus: ^4.2.0
 
 dev_dependencies:
   flutter_test:
